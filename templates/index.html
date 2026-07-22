@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home | NIM DFA Validator
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center animate__animated animate__fadeIn">
+
+    <div class="col-lg-8">
+
+        <!-- Hero Section -->
+        <div class="text-center mb-5 mt-3">
+            <i class="fa-solid fa-id-badge hero-icon"></i>
+            <h1 class="fw-bold mb-3">
+                Validasi NIM Menggunakan DFA
+            </h1>
+            <p class="text-muted lead px-4">
+                Aplikasi berbasis Flask untuk memvalidasi struktur Nomor Induk Mahasiswa Fakultas Teknologi Informasi Angkatan 2024.
+            </p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="card p-4">
+            <div class="card-body">
+                <form action="{{ url_for('validate') }}" method="POST">
+                    
+                    <div class="mb-4 position-relative">
+                        <div class="form-floating">
+                            <input 
+                                type="text" 
+                                class="form-control form-control-lg" 
+                                id="nimInput"
+                                name="nim" 
+                                maxlength="9" 
+                                placeholder="Contoh : 301240071" 
+                                autocomplete="off"
+                                required>
+                            <label for="nimInput" class="text-muted ms-4">Masukkan 9 Digit NIM</label>
+                        </div>
+                        <i class="fa-solid fa-keyboard input-icon fa-lg"></i>
+                        
+                        <div class="d-flex justify-content-between mt-2 px-1">
+                            <small id="nim-warning" class="text-danger" style="display: none;">
+                                <i class="fa-solid fa-circle-exclamation me-1"></i> NIM harus 9 digit.
+                            </small>
+                            <div id="char-counter" class="char-counter invalid ms-auto">
+                                0 / 9 digit
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm py-3 fs-5">
+                            <i class="fa-solid fa-microchip me-2"></i> Proses Validasi DFA
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="card mt-5">
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0">
+                <h5 class="fw-bold mb-0">
+                    <i class="fa-solid fa-list-ol text-primary me-2"></i>
+                    Struktur NIM Valid
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4 mt-1">
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <h3 class="text-primary fw-bold mb-1">3012</h3>
+                            <span class="badge bg-secondary mb-2">4 Digit</span>
+                            <p class="text-muted small mb-0">Kode Fakultas Teknologi Informasi</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <h3 class="text-primary fw-bold mb-1">400</h3>
+                            <span class="badge bg-secondary mb-2">3 Digit</span>
+                            <p class="text-muted small mb-0">Kode Angkatan 2024</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <h3 class="text-primary fw-bold mb-1">01-99</h3>
+                            <span class="badge bg-secondary mb-2">2 Digit</span>
+                            <p class="text-muted small mb-0">Nomor Absensi Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

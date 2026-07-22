@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tentang Aplikasi | NIM DFA Validator
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center animate__animated animate__fadeIn">
+
+    <div class="col-lg-10">
+
+        <div class="text-center mb-5 mt-3">
+            <h1 class="fw-bold mb-3">Tentang Aplikasi</h1>
+            <p class="text-muted lead">Memahami logika di balik validasi struktur Nomor Induk Mahasiswa menggunakan konsep Automata.</p>
+        </div>
+
+        <div class="card p-4 shadow-sm mb-5">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center mb-4 mb-md-0">
+                        <i class="fa-solid fa-code-branch fa-4x text-primary mb-2"></i>
+                        <h4 class="fw-bold">Konsep Dasar</h4>
+                    </div>
+                    <div class="col-md-9 border-start border-2 border-primary ps-md-4">
+                        <p class="fs-5">
+                            Aplikasi ini merupakan implementasi nyata dari <strong>Deterministic Finite Automaton (DFA)</strong>, 
+                            sebuah model komputasi yang digunakan untuk merancang mesin state yang membaca string masukan dan memprosesnya berdasarkan aturan transisi yang kaku dan deterministik.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="fw-bold mb-4"><i class="fa-solid fa-shoe-prints text-primary me-2"></i>Cara Kerja DFA</h3>
+        
+        <div class="timeline p-4 rounded-4 shadow-sm mb-5">
+            <div class="timeline-item">
+                <h5 class="fw-bold">Input Diterima</h5>
+                <p class="text-muted">User memasukkan NIM. Sistem mengubah input menjadi string angka.</p>
+            </div>
+            <div class="timeline-item">
+                <h5 class="fw-bold">Pembacaan Karakter (State Transition)</h5>
+                <p class="text-muted">Mesin DFA membaca setiap digit secara berurutan dari kiri ke kanan. Setiap digit yang dibaca akan memindahkan mesin dari satu state ke state berikutnya sesuai dengan fungsi transisi.</p>
+            </div>
+            <div class="timeline-item">
+                <h5 class="fw-bold">Validasi Karakter</h5>
+                <p class="text-muted">Jika pada suatu state mesin menerima karakter yang tidak ada dalam fungsi transisinya, maka mesin akan langsung masuk ke state <strong>Reject</strong> (Ditolak).</p>
+            </div>
+            <div class="timeline-item">
+                <h5 class="fw-bold">Hasil Akhir (Final State)</h5>
+                <p class="text-muted">Jika seluruh karakter selesai dibaca dan posisi mesin berada tepat pada <strong>Final State</strong>, maka string tersebut berstatus <strong>Accept</strong> (Valid).</p>
+            </div>
+        </div>
+
+        <h3 class="fw-bold mb-4"><i class="fa-solid fa-book-open-reader text-primary me-2"></i>Informasi Tambahan</h3>
+
+        <div class="accordion shadow-sm mb-5" id="accordionInfo">
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header">
+                    <button class="accordion-button fw-bold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        Tujuan Aplikasi
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionInfo">
+                    <div class="accordion-body text-muted">
+                        Aplikasi ini dibangun untuk memenuhi tugas perkuliahan <strong>Teori Bahasa dan Automata</strong>, mendemonstrasikan bagaimana teori komputasi abstrak dapat diterapkan untuk memecahkan masalah validasi data di dunia nyata secara efisien dan andal tanpa menggunakan logika <i>If-Else</i> bersarang yang kompleks.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item border-0 mt-2 border-top">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed fw-bold fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        Mengapa Menggunakan DFA?
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionInfo">
+                    <div class="accordion-body text-muted">
+                        DFA sangat cepat dan membutuhkan memori yang kecil (O(N) time complexity, O(1) space complexity). Karena setiap transisi sudah ditentukan (deterministik), tidak ada keraguan kemana mesin akan melangkah selanjutnya, menjadikannya algoritma yang sempurna untuk memvalidasi pola string yang pasti seperti Nomor Induk Mahasiswa.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

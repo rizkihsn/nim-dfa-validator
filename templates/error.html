@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+404 Not Found | NIM DFA Validator
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+
+    <div class="col-lg-6 text-center animate__animated animate__fadeInUp">
+
+        <i class="fa-solid fa-ghost fa-5x text-primary mb-4 animate__animated animate__float" style="animation: float 3s ease-in-out infinite;"></i>
+
+        <h1 class="display-1 fw-bold mb-2" style="font-size: 6rem;">404</h1>
+        
+        <h3 class="fw-bold mb-3">Halaman Tidak Ditemukan</h3>
+
+        <p class="text-muted mb-5 px-md-4">
+            Maaf, state mesin automata tidak mengenali rute yang Anda tuju. Halaman ini mungkin telah dipindahkan atau tidak pernah ada.
+        </p>
+
+        <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg px-4 shadow-sm">
+            <i class="fa-solid fa-house-chimney me-2"></i> Kembali ke Beranda
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Hasil Validasi | NIM DFA Validator
+{% endblock %}
+
+{% block content %}
+
+<!-- Hidden input for JS to know validation status -->
+<input type="hidden" id="dfa-is-valid" value="{{ 'true' if result.valid else 'false' }}">
+
+<div class="row justify-content-center animate__animated animate__fadeInUp">
+
+    <div class="col-lg-10">
+
+        <!-- HEADER RESULT -->
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Hasil Pemeriksaan Automata</h2>
+            <p class="text-muted">NIM yang diperiksa: <strong>{{ nim }}</strong></p>
+        </div>
+
+        <!-- STATUS CARD -->
+        {% if result.valid %}
+        <div class="status-card valid shadow-sm">
+            <i class="fa-solid fa-circle-check status-icon animate__animated animate__bounceIn animate__delay-1s"></i>
+            <h2 class="fw-bold text-success mb-2">NIM VALID</h2>
+            <p class="text-muted mb-0">Struktur Nomor Induk Mahasiswa telah sesuai dengan aturan Finite Automaton.</p>
+        </div>
+        {% else %}
+        <div class="status-card invalid shadow-sm animate__animated animate__shakeX">
+            <i class="fa-solid fa-circle-xmark status-icon"></i>
+            <h2 class="fw-bold text-danger mb-2">NIM TIDAK VALID</h2>
+            <p class="text-muted mb-0">{{ result.error }}</p>
+        </div>
+        {% endif %}
+
+        <!-- DFA VISUALIZATION -->
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0 text-center">
+                <h4 class="fw-bold mb-0">
+                    <i class="fa-solid fa-project-diagram text-primary me-2"></i>
+                    Simulasi State DFA
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="dfa-container">
+                    {% for state in result.path %}
+                        <div class="dfa-state" data-state="{{ state }}">
+                            {{ state }}
+                        </div>
+                        
+                        {% if not loop.last %}
+                            <div class="dfa-arrow">
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p class="text-center text-muted small mt-3">
+                    <i class="fa-solid fa-info-circle me-1"></i>
+                    State divisualisasikan secara otomatis.
+                </p>
+            </div>
+        </div>
+
+        <!-- ANALISIS KARTU INFO -->
+        {% if result.valid %}
+        <div class="mt-5">
+            <h4 class="fw-bold mb-4 text-center">Rincian Informasi Mahasiswa</h4>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div class="info-content">
+                            <h6>Fakultas</h6>
+                            <h4>{{ result.analysis.faculty_name }}</h4>
+                            <span class="badge bg-primary mt-1">Kode: {{ result.analysis.faculty_code }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div class="info-content">
+                            <h6>Tahun Masuk</h6>
+                            <h4>{{ result.analysis.batch_name }}</h4>
+                            <span class="badge bg-primary mt-1">Kode: {{ result.analysis.batch_code }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mx-auto mt-2">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="info-content">
+                            <h6>Nomor Urut Mahasiswa</h6>
+                            <h4>Ke-{{ result.analysis.attendance_number }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- BACK BUTTON -->
+        <div class="text-center mt-5 mb-4">
+            <a href="{{ url_for('home') }}" class="btn btn-primary px-5 py-3 shadow-sm">
+                <i class="fa-solid fa-arrow-left me-2"></i> Periksa NIM Lain
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
